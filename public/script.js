@@ -120,7 +120,7 @@ clearKeyBtn.addEventListener("click", () => {
     keyStatus.textContent = "Key cleared."
 })
 
-// ---------- Step 1: Domain Search ----------
+// ---------- Domain Search ----------
 
 function renderDomain(data) {
     domainResult.replaceChildren()
@@ -150,7 +150,7 @@ function renderDomain(data) {
             el(
                 "p",
                 "result-line",
-                `Sample emails with ${MIN_CONFIDENCE}%+ confidence (click one to fill step 2)` +
+                `Sample emails with ${MIN_CONFIDENCE}%+ confidence (click one to fill in the email finder)` +
                     (hidden ? `, ${hidden} lower-confidence hidden:` : ":")
             )
         )
@@ -194,7 +194,7 @@ domainForm.addEventListener("submit", async e => {
         renderDomain(data)
         domainInput.value = data.domain
         updateFinderButton()
-        showMessage(`Found ${data.domain}. Now find an employee in step 2.`)
+        showMessage(`Found ${data.domain}. Now look up an employee.`)
     } catch (err) {
         showMessage(err.message, true)
     } finally {
@@ -202,7 +202,7 @@ domainForm.addEventListener("submit", async e => {
     }
 })
 
-// ---------- Step 2: Email Finder ----------
+// ---------- Email Finder ----------
 
 function renderFinder(data) {
     finderResult.replaceChildren()
@@ -225,7 +225,7 @@ function renderFinder(data) {
         setTimeout(() => (copyBtn.textContent = "Copy"), 1500)
     })
     row.append(copyBtn)
-    const verifyNextBtn = el("button", "btn btn-small", "Verify in step 3")
+    const verifyNextBtn = el("button", "btn btn-small", "Verify")
     verifyNextBtn.type = "button"
     verifyNextBtn.addEventListener("click", () => {
         verifyInput.value = data.email
@@ -284,7 +284,7 @@ finderForm.addEventListener("submit", async e => {
     }
 })
 
-// ---------- Step 3: Email Verifier ----------
+// ---------- Email Verifier ----------
 
 const STATUS_TEXT = {
     valid: "Valid: safe to send",
