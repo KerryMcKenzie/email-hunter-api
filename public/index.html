@@ -22,70 +22,65 @@
                 <p>Look up a company's email domain, find an employee's email address, then verify it. Powered by Hunter.io.</p>
             </header>
 
+            <!-- API key (api key card only displayed in public mode or when the server has no key) -->
+            <section class="card" id="key-card" hidden>
+                <h2>Your Hunter API key</h2>
+                <form id="key-form" class="form">
+                    <label for="api-key">API key</label>
+                    <input id="api-key" type="password" autocomplete="off" placeholder="Paste your Hunter.io API key" />
+                    <div class="row-buttons">
+                        <button type="submit" class="btn">Save key</button>
+                        <button type="button" class="btn btn-secondary" id="clear-key">Clear</button>
+                    </div>
+                    <p class="hint">
+                        Get a free key at <a href="https://hunter.io/api-keys" target="_blank" rel="noopener">hunter.io/api-keys</a>.
+                        Stored only in this browser tab.
+                    </p>
+                    <p class="hint" id="key-status"></p>
+                </form>
+            </section>
+
+            <!-- Layout: domain search + verifier share the top row, email finder sits under domain search -->
             <div class="grid">
-                <!-- API key (api key card only displayed in public mode or when the server has no key) -->
-                <section class="card card-wide" id="key-card" hidden>
-                    <h2>Your Hunter API key</h2>
-                    <form id="key-form" class="form">
-                        <label for="api-key">API key</label>
-                        <input id="api-key" type="password" autocomplete="off" placeholder="Paste your Hunter.io API key" />
-                        <div class="row-buttons">
-                            <button type="submit" class="btn">Save key</button>
-                            <button type="button" class="btn btn-secondary" id="clear-key">Clear</button>
-                        </div>
-                        <p class="hint">
-                            Get a free key at <a href="https://hunter.io/api-keys" target="_blank" rel="noopener">hunter.io/api-keys</a>.
-                            Stored only in this browser tab.
-                        </p>
-                        <p class="hint" id="key-status"></p>
+                <section class="card" id="domain-card">
+                    <h2>Find the company domain</h2>
+                    <form id="domain-form" class="form">
+                        <label for="company-name">Company name</label>
+                        <input id="company-name" type="text" placeholder="Enter a company name" required />
+                        <button type="submit" class="btn" id="domain-btn">Search</button>
                     </form>
+                    <div id="domain-result" class="result"></div>
                 </section>
 
-                <!-- Left column: Domain Search -->
-                <div class="col">
-                    <section class="card" id="domain-card">
-                        <h2>Find the company domain</h2>
-                        <form id="domain-form" class="form">
-                            <label for="company-name">Company name</label>
-                            <input id="company-name" type="text" placeholder="Enter a company name" required />
-                            <button type="submit" class="btn" id="domain-btn">Search</button>
-                        </form>
-                        <div id="domain-result" class="result"></div>
-                    </section>
-                </div>
-
-                <!-- Right column: Email Finder + Email Verifier -->
-                <div class="col">
-                    <section class="card" id="finder-card">
-                        <h2>Find an employee's email</h2>
-                        <form id="finder-form" class="form">
-                            <label for="domain">Domain</label>
-                            <input id="domain" type="text" placeholder="Filled from the domain search, or type one" />
-                            <div class="name-grid">
-                                <div>
-                                    <label for="first-name">First name</label>
-                                    <input id="first-name" type="text" placeholder="First name" required />
-                                </div>
-                                <div>
-                                    <label for="last-name">Last name</label>
-                                    <input id="last-name" type="text" placeholder="Last name" required />
-                                </div>
+                <section class="card" id="finder-card">
+                    <h2>Find an employee's email</h2>
+                    <form id="finder-form" class="form">
+                        <label for="domain">Domain</label>
+                        <input id="domain" type="text" placeholder="Filled from the domain search, or type one" />
+                        <div class="name-grid">
+                            <div>
+                                <label for="first-name">First name</label>
+                                <input id="first-name" type="text" placeholder="First name" required />
                             </div>
-                            <button type="submit" class="btn" id="finder-btn" disabled>Find email</button>
-                        </form>
-                        <div id="finder-result" class="result"></div>
-                    </section>
+                            <div>
+                                <label for="last-name">Last name</label>
+                                <input id="last-name" type="text" placeholder="Last name" required />
+                            </div>
+                        </div>
+                        <button type="submit" class="btn" id="finder-btn" disabled>Find email</button>
+                    </form>
+                    <div id="finder-result" class="result"></div>
+                </section>
 
-                    <section class="card" id="verify-card">
-                        <h2>Verify an email</h2>
-                        <form id="verify-form" class="form">
-                            <label for="verify-email">Email address</label>
-                            <input id="verify-email" type="email" placeholder="Filled from the email finder, or type any email" required />
-                            <button type="submit" class="btn" id="verify-btn">Verify email</button>
-                        </form>
-                        <div id="verify-result" class="result"></div>
-                    </section>
-                </div>
+                <section class="card" id="verify-card">
+                    <h2>Verify an email</h2>
+                    <form id="verify-form" class="form">
+                        <label for="verify-email">Email address</label>
+                        <input id="verify-email" type="email" placeholder="Filled from the email finder, or type any email" required />
+                        <button type="submit" class="btn" id="verify-btn">Verify email</button>
+                    </form>
+                    <div id="verify-result" class="result"></div>
+                </section>
             </div>
 
             <p id="message" role="status" aria-live="polite"></p>

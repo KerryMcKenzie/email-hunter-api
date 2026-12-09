@@ -122,6 +122,7 @@ nav {
 
 .wordmark {
     font-size: 1.05rem;
+    color: #fff;
     font-weight: 700;
     letter-spacing: -0.01em;
 }
@@ -153,22 +154,31 @@ main {
     font-size: 1.05rem;
 }
 
-/* Two columns: domain search on the left, finder + verifier stacked on the right */
+/* Two columns. Top row: domain search + verifier (stretched to equal height).
+   Second row: email finder under domain search. */
 .grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-areas:
+        "domain verify"
+        "finder .";
     gap: var(--s-5);
-    align-items: start;
 }
 
-.card-wide {
-    grid-column: 1 / -1;
+#domain-card {
+    grid-area: domain;
 }
 
-.col {
-    display: grid;
-    gap: var(--s-5);
-    min-width: 0;
+#verify-card {
+    grid-area: verify;
+}
+
+#finder-card {
+    grid-area: finder;
+}
+
+#key-card {
+    margin-bottom: var(--s-5);
 }
 
 /* ---------- Cards ---------- */
@@ -238,7 +248,7 @@ input:focus {
     gap: var(--s-3);
 }
 
-.name-grid > div {
+.name-grid>div {
     display: grid;
     gap: var(--s-2);
 }
@@ -377,7 +387,7 @@ input:focus {
     border-radius: var(--radius-sm);
 }
 
-.sample-list li + li {
+.sample-list li+li {
     border-top: 1px solid var(--border);
 }
 
@@ -543,8 +553,14 @@ input:focus {
 /* ---------- Responsive & motion ---------- */
 
 @media (max-width: 820px) {
+
+    /* One column, in workflow order: domain, finder, verify */
     .grid {
         grid-template-columns: 1fr;
+        grid-template-areas:
+            "domain"
+            "finder"
+            "verify";
     }
 }
 
@@ -567,6 +583,7 @@ input:focus {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
