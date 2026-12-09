@@ -1,0 +1,19 @@
+{
+  "name": "email-hunter-api",
+  "version": "1.0.0",
+  "description": "Find a company's email domain and an employee's email with the Hunter.io API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.5"
+  }
+}
