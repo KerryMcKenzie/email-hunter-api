@@ -8,7 +8,7 @@ A one-page app that uses the [Hunter.io](https://hunter.io) REST API to:
 
 Only sample emails with a confidence score of 75% or higher are shown.
 
-Built with vanilla HTML/CSS/JavaScript and a small Node/Express server. The server keeps your API key out of the browser. Reach out for API Key.
+Built with vanilla HTML/CSS/JavaScript and a small Node/Express server. The server keeps your API key out of the browser. 
 
 ## Setup
 
