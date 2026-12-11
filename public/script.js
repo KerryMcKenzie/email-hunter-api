@@ -29,7 +29,7 @@ const verifyResult = document.getElementById("verify-result")
 const message = document.getElementById("message")
 
 // Only show sample emails Hunter is at least this confident about
-const MIN_CONFIDENCE = 75
+const MIN_CONFIDENCE = 74
 
 // ---------- Helpers ----------
 
