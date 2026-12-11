@@ -4,7 +4,7 @@ A one-page app that uses the [Hunter.io](https://hunter.io) REST API to:
 
 1. **Find a company's domain**: enter a company name to get its domain, email format (e.g. `{first}.{last}@stripe.com`), and sample emails (Domain Search API).
 2. **Find an employee's email**: enter a first and last name to get their email, a confidence score, and its verification status (Email Finder API).
-3. **Verify an email**: check whether any address is deliverable, with a score and a breakdown of the checks: format, MX records, SMTP, disposable, accept-all (Email Verifier API).
+3. **Verify an email**: check whether any address is deliverable, with a confidence score and a breakdown of the checks: format, MX records, SMTP, disposable, accept-all (Email Verifier API).
 
 Only sample emails with a confidence score of 75% or higher are shown.
 
