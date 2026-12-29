@@ -1,4 +1,4 @@
-# Email Hunter
+# Email Hunter - REST API Project
 
 A one-page app that uses the [Hunter.io](https://hunter.io) REST API to:
 
